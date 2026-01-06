@@ -1,0 +1,92 @@
+# =============================================================================
+# TranslateProject - Core Requirements
+# =============================================================================
+# CONSTRAINTS POLICY:
+# - Windows-first: All packages must install cleanly on Windows 10/11
+# - CPU-safe by default: No GPU dependencies in core (GPU is optional)
+# - Minimal pinning: Only pin versions when necessary (breaking changes known)
+# - Prefer ranges (>=x.y.0,<x.z.0) for critical deps, minimum versions (>=x.y.0) for stable APIs
+# - Justification required: Any exact pin must be documented in docs/DEPENDENCIES.md
+#
+# INSTALL ORDER:
+# 1. Create virtual environment: python -m venv venv
+# 2. Activate: venv\Scripts\activate (Windows) or source venv/bin/activate (Unix)
+# 3. Update pip: python -m pip install --upgrade pip
+# 4. Install core: pip install -r requirements.txt
+# 5. Install dev tools (optional): pip install -r requirements-dev.txt
+# 6. Install advanced features (optional): pip install -r requirements-optional.txt
+# 7. GPU setup (optional): See requirements-gpu.txt for PyTorch+CUDA instructions
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# CORE DEPENDENCIES (Required)
+# -----------------------------------------------------------------------------
+
+# PDF Processing
+pymupdf>=1.23.0,<1.25.0  # PDF reading/writing with strong Windows support
+
+# PPTX Processing
+python-pptx>=0.6.21  # PowerPoint file manipulation
+
+# DOCX Processing
+python-docx>=1.1.0  # Word document manipulation (for PDF→DOCX conversion)
+
+# Configuration
+python-dotenv>=1.0.0  # Environment variable management
+
+# Arabic Text Support
+arabic-reshaper>=3.0.0  # Reshape Arabic text for display
+python-bidi>=0.4.2  # Bidirectional text support for Arabic/Hebrew
+
+# Image Processing
+opencv-python>=4.8.0,<5.0.0  # Computer vision (CPU version, GPU via CUDA)
+Pillow>=10.0.0  # Image manipulation
+
+# Data Processing
+pandas>=2.0.0  # Data analysis and CSV handling
+rapidfuzz>=3.0.0  # Fast fuzzy string matching
+
+# CLI & Interface
+typer[all]>=0.9.0  # CLI framework with rich integration
+pydantic>=2.0.0  # Data validation
+rich>=13.0.0  # Beautiful terminal output
+
+# Testing
+pytest>=7.4.0  # Testing framework
+
+# -----------------------------------------------------------------------------
+# OPTIONAL DEPENDENCIES (Advanced Features)
+# Uncomment lines below to enable specific features
+# -----------------------------------------------------------------------------
+
+# Layout Parsing & Document Understanding
+# docling>=2.0.0  # PDF/DOCX layout analysis (IBM DeepSearch)
+
+# Advanced OCR & Text Detection
+# surya-ocr>=0.17.0  # Multilingual OCR, layout, tables (90+ languages)
+
+# Prompt Compression (for LLM optimization)
+# llmlingua>=0.2.0  # Compress prompts while preserving meaning
+
+# Translation Backend (API integration - optional for future)
+# openai>=1.0.0  # OpenAI API client
+
+# -----------------------------------------------------------------------------
+# NOTES FOR WINDOWS GPU SETUP
+# -----------------------------------------------------------------------------
+# 1. PyTorch with CUDA support must be installed separately:
+#    pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+#    (Replace cu121 with your CUDA version: cu118, cu121, cu124, etc.)
+#
+# 2. OpenCV-python uses CPU by default. GPU acceleration requires:
+#    - CUDA Toolkit installed on system
+#    - opencv-contrib-python-headless (if needed)
+#
+# 3. For CPU-only fallback, the requirements above will work as-is.
+#
+# 4. Surya-ocr and docling will pull PyTorch dependencies automatically,
+#    but you should pre-install PyTorch+CUDA first for GPU support.
+#
+# 5. Test GPU availability:
+#    python -c "import torch; print(f'CUDA: {torch.cuda.is_available()}')"
+# -----------------------------------------------------------------------------

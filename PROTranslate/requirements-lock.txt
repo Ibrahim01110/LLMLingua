@@ -1,0 +1,25 @@
+# =============================================================================
+# TranslateProject - Locked Dependencies (Placeholder)
+# =============================================================================
+# 
+# This file is a PLACEHOLDER for future reproducible deployments.
+# 
+# Purpose:
+# - Pin exact versions of all dependencies (including transitive deps)
+# - Ensure identical environments across deployments
+# - Generated from requirements.txt after stable version is finalized
+#
+# Generation (when ready):
+#   pip freeze > requirements-lock.txt
+#
+# Or use pip-tools:
+#   pip install pip-tools
+#   pip-compile requirements.txt --output-file requirements-lock.txt
+#
+# Usage:
+#   pip install -r requirements-lock.txt
+#
+# Status: NOT YET GENERATED
+# Will be created after Phase 1-2 stabilization
+#
+# =============================================================================

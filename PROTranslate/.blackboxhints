@@ -1,0 +1,14 @@
+Preserve meaning + layout relations (headings/paras/equations/tables/charts/images/vectors). Break = failure.
+Input: PDF (text+scanned), DOCX, PPTX. EN↔AR + conservative AUTO-detect (if unsure → ask/safe).
+Output: (a) Bilingual = never delete source (source then translation). (b) Target-only clean academic. Keep citations format.
+Security: No secrets in code/repo. Use env only (.env gitignored). No external document sending unless user enables backend.
+Invariance: Preserve exactly: numbers/units/%/LaTeX/equations/variables/URLs/citations/code/chemical formulas/dataset names/symbols (≥ ≤ α β …). No invention. Never compress SOURCE text.
+Arabic RTL: If target=AR → Arabic shaping + bidi + Arabic-capable font; mixed AR/EN must render correctly.
+Layout: No overflow outside bounds. If unsolved → safe fallback (extra box/new page/safer bilingual) + log in QA.
+Two methods + Router (per page/slide):
+A Strict Preserve (minimal change/overlay/layer)
+B Semantic Rebuild (clean reflow, best for target-only/dense)
+Router decides (density/columns/scanned/objects/space) and logs decisions.
+PDF rule: Start SAFE bilingual (page-after-page). No same-page overlay until SAFE is stable.
+Tables: Translate cell-by-cell, never reorder, preserve formats/units. If table image → OCR+reconstruct; else fallback (caption + extracted text list) + log.
+Images: SAFE first: OCR → translate → add translated caption below; no inpainting initially (optional later only if safe/explicit).

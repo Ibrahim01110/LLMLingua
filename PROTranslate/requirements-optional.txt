@@ -1,0 +1,80 @@
+# =============================================================================
+# TranslateProject - Optional Dependencies (Advanced Features)
+# =============================================================================
+# Install order: 
+#   1. pip install -r requirements.txt (core)
+#   2. pip install -r requirements-dev.txt (dev tools)
+#   3. pip install -r requirements-optional.txt (only if needed)
+#
+# Windows-first, CPU-safe by default
+# GPU acceleration requires separate PyTorch+CUDA setup (see requirements-gpu.txt)
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# LAYOUT & DOCUMENT UNDERSTANDING
+# -----------------------------------------------------------------------------
+# VERIFY PIP NAME: Run scripts/verify_optional_deps.py before uncommenting
+docling>=2.0.0  # IBM DeepSearch SDK for PDF/DOCX layout analysis
+surya-ocr>=0.17.0  # Multilingual OCR, layout, tables (90+ languages)
+# layoutparser>=0.3.4  # Document layout analysis (uncomment if needed)
+# deepdoctection>=0.26  # Deep learning document analysis (uncomment if needed)
+
+# -----------------------------------------------------------------------------
+# OCR & VISION EXTRAS
+# -----------------------------------------------------------------------------
+pytesseract>=0.3.10  # Tesseract OCR wrapper (requires external Tesseract install)
+# easyocr>=1.7.0  # Alternative OCR (GPU-friendly, but large download)
+# ultralytics>=8.0.0  # YOLO-based detection (only if needed for custom detection)
+
+# -----------------------------------------------------------------------------
+# IMAGE PROCESSING & INPAINTING
+# -----------------------------------------------------------------------------
+# opencv-contrib-python>=4.8.0  # OpenCV with contrib modules (only if needed)
+# Note: Inpainting models will be added later with explicit install docs
+
+# -----------------------------------------------------------------------------
+# CHARTS & PLOTS EXTRACTION/REBUILD
+# -----------------------------------------------------------------------------
+# matplotlib>=3.7.0  # Chart re-rendering (uncomment when implementing chart rebuild)
+
+# -----------------------------------------------------------------------------
+# CACHING & STORAGE
+# -----------------------------------------------------------------------------
+redis>=5.0.0  # Redis Python client (requires Redis server)
+# gptcache>=0.1.43  # LLM response caching (uncomment if using GPTCache)
+# faiss-cpu>=1.7.4  # Vector similarity search for glossary (pick ONE: faiss OR chromadb)
+# chromadb>=0.4.0  # Alternative vector store (pick ONE: faiss OR chromadb)
+
+# -----------------------------------------------------------------------------
+# STRUCTURED TRANSLATION & PARSING
+# -----------------------------------------------------------------------------
+orjson>=3.9.0  # Fast JSON serialization (performance optimization)
+jsonschema>=4.19.0  # JSON schema validation for QA reports
+
+# -----------------------------------------------------------------------------
+# LANGUAGE UTILITIES
+# -----------------------------------------------------------------------------
+# langdetect>=1.0.9  # Language detection (pick ONE: langdetect OR fasttext)
+# fasttext-wheel>=0.9.2  # Alternative language detection (pick ONE)
+
+# -----------------------------------------------------------------------------
+# PROMPT COMPRESSION (LLM Token Optimization)
+# -----------------------------------------------------------------------------
+llmlingua>=0.2.0  # Compress prompts while preserving meaning
+
+# -----------------------------------------------------------------------------
+# TRANSLATION BACKENDS (API Integration)
+# -----------------------------------------------------------------------------
+openai>=1.0.0  # OpenAI API client (for GPT-based translation)
+# anthropic>=0.7.0  # Anthropic Claude API (uncomment if using Claude)
+# google-cloud-translate>=3.12.0  # Google Cloud Translation API (uncomment if needed)
+
+# -----------------------------------------------------------------------------
+# NOTES
+# -----------------------------------------------------------------------------
+# 1. Verify package names before installing: python scripts/verify_optional_deps.py
+# 2. Some packages (easyocr, ultralytics) are large downloads (>100MB)
+# 3. GPU acceleration requires PyTorch+CUDA (see requirements-gpu.txt)
+# 4. Redis requires a running Redis server (local or remote)
+# 5. pytesseract requires Tesseract OCR binary: https://github.com/tesseract-ocr/tesseract
+# -----------------------------------------------------------------------------

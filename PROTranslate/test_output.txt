@@ -1,0 +1,56 @@
+STDOUT:
+============================= test session starts =============================
+platform win32 -- Python 3.13.0, pytest-9.0.2, pluggy-1.6.0 -- C:\Users\CONLINE\Desktop\SysProject\TranslateProject\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\CONLINE\Desktop\SysProject\TranslateProject
+configfile: pyproject.toml
+plugins: asyncio-1.3.0, cov-7.0.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 38 items
+
+tests/test_pptx/test_phase1.py::TestMockTranslator::test_translator_creation PASSED [  2%]
+tests/test_pptx/test_phase1.py::TestMockTranslator::test_en2ar_translation PASSED [  5%]
+tests/test_pptx/test_phase1.py::TestMockTranslator::test_ar2en_translation PASSED [  7%]
+tests/test_pptx/test_phase1.py::TestMockTranslator::test_preserves_numbers PASSED [ 10%]
+tests/test_pptx/test_phase1.py::TestMockTranslator::test_preserves_urls PASSED [ 13%]
+tests/test_pptx/test_phase1.py::TestMockTranslator::test_preserves_citations PASSED [ 15%]
+tests/test_pptx/test_phase1.py::TestMockTranslator::test_empty_text PASSED [ 18%]
+tests/test_pptx/test_phase1.py::TestRTLUtilities::test_contains_arabic PASSED [ 21%]
+tests/test_pptx/test_phase1.py::TestRTLUtilities::test_contains_english PASSED [ 23%]
+tests/test_pptx/test_phase1.py::TestRTLUtilities::test_get_text_direction PASSED [ 26%]
+tests/test_pptx/test_phase1.py::TestRTLUtilities::test_reshape_arabic PASSED [ 28%]
+tests/test_pptx/test_phase1.py::TestRTLUtilities::test_prepare_for_pptx_arabic PASSED [ 31%]
+tests/test_pptx/test_phase1.py::TestRTLUtilities::test_prepare_for_pptx_english PASSED [ 34%]
+tests/test_pptx/test_phase1.py::TestInvariantsChecker::test_extract_numbers PASSED [ 36%]
+tests/test_pptx/test_phase1.py::TestInvariantsChecker::test_check_invariants_preserved PASSED [ 39%]
+tests/test_pptx/test_phase1.py::TestInvariantsChecker::test_check_invariants_missing PASSED [ 42%]
+tests/test_pptx/test_phase1.py::TestPPTXParser::test_parse_sample_pptx PASSED [ 44%]
+tests/test_pptx/test_phase1.py::TestPPTXParser::test_parse_extracts_text PASSED [ 47%]
+tests/test_pptx/test_phase1.py::TestPPTXParser::test_parse_identifies_roles PASSED [ 50%]
+tests/test_pptx/test_phase1.py::TestPPTXParser::test_parse_nonexistent_file PASSED [ 52%]
+tests/test_pptx/test_phase1.py::TestPPTXWriter::test_write_bilingual_en2ar PASSED [ 55%]
+tests/test_pptx/test_phase1.py::TestPPTXWriter::test_write_target_only_en2ar PASSED [ 57%]
+tests/test_pptx/test_phase1.py::TestPPTXWriter::test_bilingual_preserves_original PASSED [ 60%]
+tests/test_pptx/test_phase1.py::TestPPTXWriter::test_write_ar2en PASSED  [ 63%]
+tests/test_pptx/test_phase1.py::TestPPTXWriter::test_target_only_removes_source_text PASSED [ 65%]
+tests/test_pptx/test_phase1.py::TestPPTXWriter::test_target_only_preserves_invariants PASSED [ 68%]
+tests/test_pptx/test_phase1.py::TestQAReport::test_report_manager_creation PASSED [ 71%]
+tests/test_pptx/test_phase1.py::TestQAReport::test_report_initialization PASSED [ 73%]
+tests/test_pptx/test_phase1.py::TestQAReport::test_report_save_and_load PASSED [ 76%]
+tests/test_pptx/test_phase1.py::TestQAReport::test_qa_report_updated_after_translation PASSED [ 78%]
+tests/test_pptx/test_phase1.py::TestIntegration::test_full_pipeline_en2ar_bilingual PASSED [ 81%]
+tests/test_pptx/test_phase1.py::TestIntegration::test_full_pipeline_ar2en_target_only PASSED [ 84%]
+tests/test_pptx/test_phase1.py::TestIntegration::test_rtl_pipeline_invoked_for_arabic PASSED [ 86%]
+tests/test_pptx/test_phase1.py::TestCLI::test_cli_bilingual_mode PASSED  [ 89%]
+tests/test_pptx/test_phase1.py::TestCLI::test_cli_target_only_mode PASSED [ 92%]
+tests/test_pptx/test_phase1.py::TestCLI::test_cli_ar2en_direction PASSED [ 94%]
+tests/test_pptx/test_phase1.py::TestCLI::test_cli_updates_qa_report PASSED [ 97%]
+tests/test_pptx/test_phase1.py::TestCLI::test_cli_default_output_path PASSED [100%]
+
+============================= 38 passed in 6.68s ==============================
+
+
+STDERR:
+
+
+Return code: 0
